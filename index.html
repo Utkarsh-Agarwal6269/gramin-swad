@@ -159,7 +159,6 @@
 
   <footer class="bg-espresso px-5 py-12 text-cream sm:px-8"><div class="mx-auto flex max-w-7xl flex-col justify-between gap-7 sm:flex-row sm:items-end"><div><p class="font-display text-2xl font-bold text-saffron">Gramin Swad</p><p class="mt-1 font-hindi text-sm text-cream/70">ग्रामीण स्वाद · Swad Gaon Ke Chulhe Ka</p><p class="mt-4 text-sm text-cream/60">Authentic Rajasthani &amp; Desi Village-Themed Pure Veg Dining</p></div><div class="text-sm text-cream/70 sm:text-right"><p>© <span id="year"></span> Gramin Swad, Agra</p><p class="mt-1">Dine-in · Takeaway · Delivery</p></div></div></footer>
   <a href="https://wa.me/919811775315?text=Namaste%20Gramin%20Swad%2C%20I%20have%20a%20query." target="_blank" rel="noopener" aria-label="Chat with Gramin Swad on WhatsApp" class="fixed bottom-5 left-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-leaf text-2xl text-white shadow-xl transition hover:scale-105">☏</a>
-  <!-- AI_CHATBOT_EMBED_HERE -->
 
   <script>
     const whatsapp = '919811775315';
@@ -191,18 +190,63 @@
     document.getElementById('year').textContent = new Date().getFullYear();
     const toggle = document.getElementById('menuToggle'); const nav = document.getElementById('navLinks'); toggle.addEventListener('click', () => { const open = nav.classList.toggle('nav-open'); toggle.setAttribute('aria-expanded', open); }); document.querySelectorAll('.nav-link').forEach(link => link.addEventListener('click', () => nav.classList.remove('nav-open')));
   </script>
-  <!--Start of Tawk.to Script-->
-  <script type="text/javascript">
-  var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
-  (function(){
-  var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-  s1.async=true;
-  s1.src='https://embed.tawk.to/6af8d8671ba71f3c403c2e3c/1k7e0qn06';
-  s1.charset='UTF-8';
-  s1.setAttribute('crossorigin','*');
-  s0.parentNode.insertBefore(s1,s0);
-  })();
+  <script src="https://utkarsh-agarwal6269.github.io/zerion-ai/zerion.js"></script>
+  <script>
+    ZerionAI.init({
+      botName: "Gramin Swad Sahayak",
+      subtitle: "Menu, Thali & Table Booking AI",
+      theme: {
+        headerBg: "#9B3B2B",
+        primaryColor: "#2D6A4F",
+        accentColor: "#D97706"
+      },
+      whatsappNumber: "919811775315",
+      autoScanPage: true,
+      welcomeMessage: "🙏 Namaste! Welcome to Gramin Swad. Ask about our Thali prices, timings, pure veg & parking facilities, or type '10 guests' to estimate a family/party bill!",
+      quickReplies: ["Thali Prices", "10 guests party estimate", "Timings & Address", "Book a Table"],
+      knowledgeBase: [
+        {
+          keywords: ["thali", "dal bati", "churma", "pradhan", "sarpanch", "rajasthani", "goan", "navratri", "price", "rate", "menu"],
+          answer: "Our **Signature 100% Pure Veg Thalis**:\n• **Dal Bati Churma Thali:** ₹299\n• **Goan Ki Thali:** ₹350\n• **Navratri Vrat Thali:** ₹350\n• **Pradhan Ji Thali:** ₹450\n• **Rajasthani Special Thali:** ₹499\n• **Sarpanch Thali:** ₹499"
+        },
+        {
+          keywords: ["roti", "chulha", "makke", "saag", "gatte", "sev", "tamatar", "daal", "laddu", "chaach", "special", "dish"],
+          answer: "Popular **Chulha & Desi Specialties**:\n• **Chulha Ghee Roti:** ₹35 | **Makke Ki Roti:** ₹50\n• **Sarso Ka Saag:** ₹400 | **Gatte Ki Sabji:** ₹280\n• **Sev Tamatar:** ₹299 | **Panchmukhi Daal:** ₹190\n• **Ghee Churma Laddu:** ₹45/pc | **Chaach:** ₹70"
+        },
+        {
+          keywords: ["address", "location", "kaha", "timings", "time", "open", "hours", "sikandra", "agra", "karkunj", "phone", "number"],
+          answer: "📍 **Address:** Karkunj Rd, near Mama Franky & Kulhar Chai, near Aryan College, Sector 9, Avas Vikas Colony, Sikandra, Agra - 282007.\n🕒 **Timings:** Open every day, 12:30 PM – 12:30 AM.\n📞 **Call / WhatsApp:** +91 98117 75315"
+        },
+        {
+          keywords: ["veg", "pure", "parking", "family", "kids", "women", "delivery", "takeaway", "upi", "ambience"],
+          answer: "✓ **100% Pure Vegetarian** & Women-Owned\n✓ Village-themed hut ambience & family seating\n✓ **Free parking lot** & street parking\n✓ Dine-in, Takeaway, Drive-through & Home Delivery\n✓ UPI / NFC payments accepted"
+        },
+        {
+          keywords: ["book", "table", "reserve", "reservation", "birthday", "party", "group", "event"],
+          answer: "We host family dinners, birthday celebrations, and group gatherings! Tap below to confirm your table or party slot directly on WhatsApp.",
+          ctaText: "Book Table on WhatsApp",
+          ctaMessage: "Namaste Gramin Swad! I would like to reserve a table / enquire about a group booking.",
+          ctaWhatsapp: true
+        }
+      ]
+    });
+
+    ZerionAI.registerTool(
+      "partyEstimator",
+      /\b(?:(\d+)\s*(?:guests?|people|persons?|log|parties?)|(?:guests?|people|persons?|log|parties?)\D{0,20}(\d+))\b/i,
+      function (question, match) {
+        const guests = Number(match[1] || match[2]);
+        const dalBatiTotal = guests * 299;
+        const rajasthaniTotal = guests * 499;
+        const formatRupees = (amount) => "₹" + amount.toLocaleString("en-IN");
+        return {
+          answer: `Estimated thali totals for ${guests} guests:\n• Dal Bati Churma Thali: ${formatRupees(dalBatiTotal)} (₹299 × ${guests})\n• Rajasthani Special Thali: ${formatRupees(rajasthaniTotal)} (₹499 × ${guests})`,
+          ctaText: "Book Group on WhatsApp",
+          ctaMessage: `Namaste Gramin Swad! We are planning a gathering for ${guests} guests. Please share availability.`,
+          ctaWhatsapp: true
+        };
+      }
+    );
   </script>
-  <!--End of Tawk.to Script-->
 </body>
 </html>
